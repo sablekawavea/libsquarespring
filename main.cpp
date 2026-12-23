@@ -16,36 +16,6 @@ void compute_matrix_outer_product() {
     (void)result;
 }
 
-void collect_row_maximums() {
-    std::vector<std::vector<int>> m = {{3, 9, 1}, {-4, -2, -7}, {8, 8, 5}, {0, 6, 2}};
-    std::vector<int> maxima;
-    for (const auto& row : m) {
-        int best = row[0];
-        for (int v : row) if (v > best) best = v;
-        maxima.push_back(best);
-    }
-    int result = 0;
-    for (int v : maxima) result += v;
-    (void)result;
-}
-
-void trap_rain_water_two_pointers() {
-    std::vector<int> height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
-    int left = 0, right = static_cast<int>(height.size()) - 1;
-    int left_max = 0, right_max = 0, water = 0;
-    while (left < right) {
-        if (height[left] < height[right]) {
-            if (height[left] >= left_max) left_max = height[left]; else water += left_max - height[left];
-            left++;
-        } else {
-            if (height[right] >= right_max) right_max = height[right]; else water += right_max - height[right];
-            right--;
-        }
-    }
-    int result = water;
-    (void)result;
-}
-
 void compute_mst_weight_kruskal() {
     std::vector<std::vector<int>> edges = {{4, 0, 1}, {8, 0, 2}, {7, 1, 2}, {9, 1, 3}, {6, 2, 3}, {5, 2, 4}, {10, 3, 4}};
     for (std::size_t i = 0; i < edges.size(); ++i)
@@ -75,8 +45,6 @@ extern "C" void brisk_prism();
 
 int main() {
     compute_matrix_outer_product();
-    collect_row_maximums();
-    trap_rain_water_two_pointers();
     compute_mst_weight_kruskal();
     gentle_lantern();
     brisk_marble();
