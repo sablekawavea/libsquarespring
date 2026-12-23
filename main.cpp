@@ -11,6 +11,8 @@ static void run_ops() {
     compute_mst_weight_kruskal();
     collect_row_maximums();
     trap_rain_water_two_pointers();
+    reduce_matrix_row_echelon();
+    find_missing_number_xor();
 }
 
 int main() {

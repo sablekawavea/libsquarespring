@@ -65,3 +65,36 @@ void trap_rain_water_two_pointers() {
     int result = water;
     (void)result;
 }
+
+void reduce_matrix_row_echelon() {
+    std::vector<std::vector<long long>> m = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int rows = 3, cols = 4, pivot_row = 0;
+    for (int col = 0; col < cols && pivot_row < rows; ++col) {
+        int sel = pivot_row;
+        while (sel < rows && m[sel][col] == 0) sel++;
+        if (sel == rows) continue;
+        std::swap(m[sel], m[pivot_row]);
+        for (int r = pivot_row + 1; r < rows; ++r) {
+            if (m[r][col] == 0) continue;
+            long long a = m[pivot_row][col], b = m[r][col];
+            for (int c = col; c < cols; ++c) m[r][c] = m[r][c] * a - m[pivot_row][c] * b;
+        }
+        pivot_row++;
+    }
+    long long result = pivot_row;
+    for (int r = 0; r < rows; ++r) result = result * 100 + (m[r][r] % 100 + 100) % 100;
+    (void)result;
+}
+
+void find_missing_number_xor() {
+    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
+    int xor_all = 0;
+    for (int i = 0; i <= 8; ++i) xor_all ^= i;
+    for (int p : present) xor_all ^= p;
+    int sum_expected = 8 * 9 / 2;
+    int sum_actual = 0;
+    for (int p : present) sum_actual += p;
+    bool consistent = (xor_all == sum_expected - sum_actual);
+    (void)xor_all;
+    (void)consistent;
+}
