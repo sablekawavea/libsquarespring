@@ -15,6 +15,8 @@ static void run_ops() {
     find_missing_number_xor();
     count_lfu_cache_hits();
     check_banker_safe_state();
+    vector_reverse();
+    generate_perrin_sequence();
 }
 
 int main() {

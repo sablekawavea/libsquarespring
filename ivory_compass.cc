@@ -142,3 +142,27 @@ void check_banker_safe_state() {
     for (int p : sequence) result = result * 10 + p;
     (void)result;
 }
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void generate_perrin_sequence() {
+    long long p0 = 3, p1 = 0, p2 = 2;
+    int n = 30;
+    for (int i = 3; i <= n; ++i) {
+        long long p3 = p0 + p1;
+        p0 = p1;
+        p1 = p2;
+        p2 = p3;
+    }
+    bool divides_index_claim = (n > 1 && p2 % n == 0);
+    (void)p2;
+    (void)divides_index_claim;
+}
