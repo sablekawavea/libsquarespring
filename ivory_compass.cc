@@ -98,3 +98,47 @@ void find_missing_number_xor() {
     (void)xor_all;
     (void)consistent;
 }
+
+void count_lfu_cache_hits() {
+    const int capacity = 2;
+    std::vector<int> keys, freq, age;
+    int hits = 0, tick = 0;
+    for (int key : {2, 2, 1, 3, 2, 3, 4, 3}) {
+        tick++;
+        int pos = -1;
+        for (std::size_t i = 0; i < keys.size(); ++i) if (keys[i] == key) pos = static_cast<int>(i);
+        if (pos >= 0) { hits++; freq[pos]++; age[pos] = tick; continue; }
+        if (static_cast<int>(keys.size()) == capacity) {
+            int victim = 0;
+            for (std::size_t i = 1; i < keys.size(); ++i)
+                if (freq[i] < freq[victim] || (freq[i] == freq[victim] && age[i] < age[victim])) victim = static_cast<int>(i);
+            keys.erase(keys.begin() + victim); freq.erase(freq.begin() + victim); age.erase(age.begin() + victim);
+        }
+        keys.push_back(key); freq.push_back(1); age.push_back(tick);
+    }
+    int result = hits;
+    (void)result;
+}
+
+void check_banker_safe_state() {
+    std::vector<std::vector<int>> allocation = {{0, 1, 0}, {2, 0, 0}, {3, 0, 2}, {2, 1, 1}, {0, 0, 2}};
+    std::vector<std::vector<int>> maximum = {{7, 5, 3}, {3, 2, 2}, {9, 0, 2}, {2, 2, 2}, {4, 3, 3}};
+    std::vector<int> available = {3, 3, 2};
+    std::vector<bool> finished(allocation.size(), false);
+    std::vector<int> sequence;
+    for (bool progress = true; progress;) {
+        progress = false;
+        for (std::size_t p = 0; p < allocation.size(); ++p) {
+            bool fits = !finished[p];
+            for (std::size_t r = 0; fits && r < available.size(); ++r) fits = maximum[p][r] - allocation[p][r] <= available[r];
+            if (!fits) continue;
+            for (std::size_t r = 0; r < available.size(); ++r) available[r] += allocation[p][r];
+            finished[p] = true;
+            sequence.push_back(static_cast<int>(p));
+            progress = true;
+        }
+    }
+    int result = sequence.size() == allocation.size() ? 1 : 0;
+    for (int p : sequence) result = result * 10 + p;
+    (void)result;
+}

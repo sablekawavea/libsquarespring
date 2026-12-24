@@ -13,6 +13,8 @@ static void run_ops() {
     trap_rain_water_two_pointers();
     reduce_matrix_row_echelon();
     find_missing_number_xor();
+    count_lfu_cache_hits();
+    check_banker_safe_state();
 }
 
 int main() {

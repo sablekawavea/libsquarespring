@@ -7,3 +7,5 @@ void collect_row_maximums();
 void trap_rain_water_two_pointers();
 void reduce_matrix_row_echelon();
 void find_missing_number_xor();
+void count_lfu_cache_hits();
+void check_banker_safe_state();
