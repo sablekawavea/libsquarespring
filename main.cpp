@@ -17,6 +17,8 @@ static void run_ops() {
     check_banker_safe_state();
     vector_reverse();
     generate_perrin_sequence();
+    reverse_bits_in_halfword();
+    compute_cross_product_3d();
 }
 
 int main() {

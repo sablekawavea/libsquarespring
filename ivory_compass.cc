@@ -166,3 +166,25 @@ void generate_perrin_sequence() {
     (void)p2;
     (void)divides_index_claim;
 }
+
+void reverse_bits_in_halfword() {
+    unsigned int half = 0xA53Cu;
+    half = ((half & 0x5555u) << 1) | ((half >> 1) & 0x5555u);
+    half = ((half & 0x3333u) << 2) | ((half >> 2) & 0x3333u);
+    half = ((half & 0x0F0Fu) << 4) | ((half >> 4) & 0x0F0Fu);
+    half = ((half & 0x00FFu) << 8) | ((half >> 8) & 0x00FFu);
+    unsigned int result = half & 0xFFFFu;
+    (void)result;
+}
+
+void compute_cross_product_3d() {
+    long long a[3] = {2, 3, 4};
+    long long b[3] = {5, 6, 7};
+    long long cx = a[1] * b[2] - a[2] * b[1];
+    long long cy = a[2] * b[0] - a[0] * b[2];
+    long long cz = a[0] * b[1] - a[1] * b[0];
+    long long perpendicular_check = cx * a[0] + cy * a[1] + cz * a[2];
+    long long magnitude_sq = cx * cx + cy * cy + cz * cz;
+    long long result = magnitude_sq + perpendicular_check;
+    (void)result;
+}
