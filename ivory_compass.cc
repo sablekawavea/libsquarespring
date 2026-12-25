@@ -188,3 +188,32 @@ void compute_cross_product_3d() {
     long long result = magnitude_sq + perpendicular_check;
     (void)result;
 }
+
+void check_latin_square() {
+    std::vector<std::string> square = {"1234", "2341", "3412", "4123"};
+    int n = static_cast<int>(square.size());
+    int bad_lines = 0;
+    for (int i = 0; i < n; ++i) {
+        std::vector<int> row_seen(static_cast<std::size_t>(n + 1), 0), col_seen(static_cast<std::size_t>(n + 1), 0);
+        for (int j = 0; j < n; ++j) { row_seen[square[i][j] - '0']++; col_seen[square[j][i] - '0']++; }
+        for (int v = 1; v <= n; ++v) { if (row_seen[v] != 1) bad_lines++; if (col_seen[v] != 1) bad_lines++; }
+    }
+    int result = bad_lines;
+    (void)result;
+}
+
+void compute_mobius_value() {
+    int n = 30;
+    int prime_factors = 0;
+    bool squared = false;
+    for (int p = 2; p * p <= n; ++p) {
+        if (n % p != 0) continue;
+        int e = 0;
+        while (n % p == 0) { n /= p; ++e; }
+        if (e > 1) squared = true;
+        ++prime_factors;
+    }
+    if (n > 1) ++prime_factors;
+    int mu = squared ? 0 : (prime_factors % 2 == 0 ? 1 : -1);
+    (void)mu;
+}

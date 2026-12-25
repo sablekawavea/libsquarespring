@@ -19,6 +19,8 @@ static void run_ops() {
     generate_perrin_sequence();
     reverse_bits_in_halfword();
     compute_cross_product_3d();
+    check_latin_square();
+    compute_mobius_value();
 }
 
 int main() {

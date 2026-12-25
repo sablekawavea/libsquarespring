@@ -13,3 +13,5 @@ void vector_reverse();
 void generate_perrin_sequence();
 void reverse_bits_in_halfword();
 void compute_cross_product_3d();
+void check_latin_square();
+void compute_mobius_value();
