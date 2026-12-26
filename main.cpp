@@ -15,10 +15,8 @@ static void run_ops() {
     find_missing_number_xor();
     count_lfu_cache_hits();
     check_banker_safe_state();
-    vector_reverse();
     generate_perrin_sequence();
     reverse_bits_in_halfword();
-    compute_cross_product_3d();
     check_latin_square();
     compute_mobius_value();
     dedup_unsorted_keep_order();

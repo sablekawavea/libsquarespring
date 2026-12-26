@@ -143,16 +143,6 @@ void check_banker_safe_state() {
     (void)result;
 }
 
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
 void generate_perrin_sequence() {
     long long p0 = 3, p1 = 0, p2 = 2;
     int n = 30;
@@ -174,18 +164,6 @@ void reverse_bits_in_halfword() {
     half = ((half & 0x0F0Fu) << 4) | ((half >> 4) & 0x0F0Fu);
     half = ((half & 0x00FFu) << 8) | ((half >> 8) & 0x00FFu);
     unsigned int result = half & 0xFFFFu;
-    (void)result;
-}
-
-void compute_cross_product_3d() {
-    long long a[3] = {2, 3, 4};
-    long long b[3] = {5, 6, 7};
-    long long cx = a[1] * b[2] - a[2] * b[1];
-    long long cy = a[2] * b[0] - a[0] * b[2];
-    long long cz = a[0] * b[1] - a[1] * b[0];
-    long long perpendicular_check = cx * a[0] + cy * a[1] + cz * a[2];
-    long long magnitude_sq = cx * cx + cy * cy + cz * cz;
-    long long result = magnitude_sq + perpendicular_check;
     (void)result;
 }
 
