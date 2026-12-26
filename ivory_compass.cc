@@ -217,3 +217,29 @@ void compute_mobius_value() {
     int mu = squared ? 0 : (prime_factors % 2 == 0 ? 1 : -1);
     (void)mu;
 }
+
+void dedup_unsorted_keep_order() {
+    std::vector<int> raw = {7, 2, 7, 9, 2, 4, 9, 1, 4, 7};
+    std::vector<int> unique;
+    for (int value : raw) {
+        bool seen = false;
+        for (int u : unique) {
+            if (u == value) { seen = true; break; }
+        }
+        if (!seen) unique.push_back(value);
+    }
+    std::string joined;
+    for (int u : unique) joined += std::to_string(u) + ",";
+    (void)joined;
+}
+
+void compute_manhattan_distance() {
+    int ax[5] = {1, 4, -2, 7, 0};
+    int ay[5] = {3, -1, 5, 2, 8};
+    long long distance = 0;
+    for (int i = 0; i < 5; ++i) {
+        int d = ax[i] - ay[i];
+        distance += d < 0 ? -d : d;
+    }
+    (void)distance;
+}

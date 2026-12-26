@@ -21,6 +21,8 @@ static void run_ops() {
     compute_cross_product_3d();
     check_latin_square();
     compute_mobius_value();
+    dedup_unsorted_keep_order();
+    compute_manhattan_distance();
 }
 
 int main() {
