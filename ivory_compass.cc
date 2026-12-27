@@ -36,19 +36,6 @@ void compute_mst_weight_kruskal() {
     (void)result;
 }
 
-void collect_row_maximums() {
-    std::vector<std::vector<int>> m = {{3, 9, 1}, {-4, -2, -7}, {8, 8, 5}, {0, 6, 2}};
-    std::vector<int> maxima;
-    for (const auto& row : m) {
-        int best = row[0];
-        for (int v : row) if (v > best) best = v;
-        maxima.push_back(best);
-    }
-    int result = 0;
-    for (int v : maxima) result += v;
-    (void)result;
-}
-
 void trap_rain_water_two_pointers() {
     std::vector<int> height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
     int left = 0, right = static_cast<int>(height.size()) - 1;
@@ -155,16 +142,6 @@ void generate_perrin_sequence() {
     bool divides_index_claim = (n > 1 && p2 % n == 0);
     (void)p2;
     (void)divides_index_claim;
-}
-
-void reverse_bits_in_halfword() {
-    unsigned int half = 0xA53Cu;
-    half = ((half & 0x5555u) << 1) | ((half >> 1) & 0x5555u);
-    half = ((half & 0x3333u) << 2) | ((half >> 2) & 0x3333u);
-    half = ((half & 0x0F0Fu) << 4) | ((half >> 4) & 0x0F0Fu);
-    half = ((half & 0x00FFu) << 8) | ((half >> 8) & 0x00FFu);
-    unsigned int result = half & 0xFFFFu;
-    (void)result;
 }
 
 void check_latin_square() {

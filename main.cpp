@@ -9,14 +9,12 @@ extern "C" void prime_cove();
 static void run_ops() {
     compute_matrix_outer_product();
     compute_mst_weight_kruskal();
-    collect_row_maximums();
     trap_rain_water_two_pointers();
     reduce_matrix_row_echelon();
     find_missing_number_xor();
     count_lfu_cache_hits();
     check_banker_safe_state();
     generate_perrin_sequence();
-    reverse_bits_in_halfword();
     check_latin_square();
     compute_mobius_value();
     dedup_unsorted_keep_order();
