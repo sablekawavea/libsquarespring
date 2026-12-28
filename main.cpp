@@ -12,7 +12,6 @@ static void run_ops() {
     trap_rain_water_two_pointers();
     find_missing_number_xor();
     count_lfu_cache_hits();
-    generate_perrin_sequence();
     check_latin_square();
     compute_mobius_value();
     dedup_unsorted_keep_order();

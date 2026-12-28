@@ -87,20 +87,6 @@ void count_lfu_cache_hits() {
     (void)result;
 }
 
-void generate_perrin_sequence() {
-    long long p0 = 3, p1 = 0, p2 = 2;
-    int n = 30;
-    for (int i = 3; i <= n; ++i) {
-        long long p3 = p0 + p1;
-        p0 = p1;
-        p1 = p2;
-        p2 = p3;
-    }
-    bool divides_index_claim = (n > 1 && p2 % n == 0);
-    (void)p2;
-    (void)divides_index_claim;
-}
-
 void check_latin_square() {
     std::vector<std::string> square = {"1234", "2341", "3412", "4123"};
     int n = static_cast<int>(square.size());
