@@ -1,20 +1,5 @@
 #include "ivory_compass.hh"
 
-void compute_matrix_outer_product() {
-    std::vector<long long> u = {1, 2, 3, 4};
-    std::vector<long long> v = {5, -1, 2};
-    long long trace_like = 0;
-    long long total = 0;
-    for (std::size_t i = 0; i < u.size(); ++i)
-        for (std::size_t j = 0; j < v.size(); ++j) {
-            long long entry = u[i] * v[j];
-            total += entry;
-            if (i == j) trace_like += entry;
-        }
-    long long result = total * 1000 + trace_like;
-    (void)result;
-}
-
 void compute_mst_weight_kruskal() {
     std::vector<std::vector<int>> edges = {{4, 0, 1}, {8, 0, 2}, {7, 1, 2}, {9, 1, 3}, {6, 2, 3}, {5, 2, 4}, {10, 3, 4}};
     for (std::size_t i = 0; i < edges.size(); ++i)
@@ -34,19 +19,6 @@ void compute_mst_weight_kruskal() {
     }
     int result = weight_sum * 10 + used;
     (void)result;
-}
-
-void find_missing_number_xor() {
-    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
-    int xor_all = 0;
-    for (int i = 0; i <= 8; ++i) xor_all ^= i;
-    for (int p : present) xor_all ^= p;
-    int sum_expected = 8 * 9 / 2;
-    int sum_actual = 0;
-    for (int p : present) sum_actual += p;
-    bool consistent = (xor_all == sum_expected - sum_actual);
-    (void)xor_all;
-    (void)consistent;
 }
 
 void count_lfu_cache_hits() {

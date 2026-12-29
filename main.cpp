@@ -7,9 +7,7 @@ extern "C" void eager_harbor();
 extern "C" void prime_cove();
 
 static void run_ops() {
-    compute_matrix_outer_product();
     compute_mst_weight_kruskal();
-    find_missing_number_xor();
     count_lfu_cache_hits();
     check_latin_square();
     compute_mobius_value();
