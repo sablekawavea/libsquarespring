@@ -9,7 +9,6 @@ extern "C" void prime_cove();
 static void run_ops() {
     compute_matrix_outer_product();
     compute_mst_weight_kruskal();
-    trap_rain_water_two_pointers();
     find_missing_number_xor();
     count_lfu_cache_hits();
     check_latin_square();
