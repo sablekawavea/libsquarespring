@@ -7,3 +7,5 @@ void check_latin_square();
 void compute_mobius_value();
 void dedup_unsorted_keep_order();
 void compute_manhattan_distance();
+void compute_matrix_outer_product();
+void collect_row_maximums();

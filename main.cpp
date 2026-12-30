@@ -13,6 +13,8 @@ static void run_ops() {
     compute_mobius_value();
     dedup_unsorted_keep_order();
     compute_manhattan_distance();
+    compute_matrix_outer_product();
+    collect_row_maximums();
 }
 
 int main() {

@@ -96,3 +96,31 @@ void compute_manhattan_distance() {
     }
     (void)distance;
 }
+
+void compute_matrix_outer_product() {
+    std::vector<long long> u = {1, 2, 3, 4};
+    std::vector<long long> v = {5, -1, 2};
+    long long trace_like = 0;
+    long long total = 0;
+    for (std::size_t i = 0; i < u.size(); ++i)
+        for (std::size_t j = 0; j < v.size(); ++j) {
+            long long entry = u[i] * v[j];
+            total += entry;
+            if (i == j) trace_like += entry;
+        }
+    long long result = total * 1000 + trace_like;
+    (void)result;
+}
+
+void collect_row_maximums() {
+    std::vector<std::vector<int>> m = {{3, 9, 1}, {-4, -2, -7}, {8, 8, 5}, {0, 6, 2}};
+    std::vector<int> maxima;
+    for (const auto& row : m) {
+        int best = row[0];
+        for (int v : row) if (v > best) best = v;
+        maxima.push_back(best);
+    }
+    int result = 0;
+    for (int v : maxima) result += v;
+    (void)result;
+}
