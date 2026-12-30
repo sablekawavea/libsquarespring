@@ -15,6 +15,8 @@ static void run_ops() {
     compute_manhattan_distance();
     compute_matrix_outer_product();
     collect_row_maximums();
+    trap_rain_water_two_pointers();
+    reduce_matrix_row_echelon();
 }
 
 int main() {

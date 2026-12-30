@@ -9,3 +9,5 @@ void dedup_unsorted_keep_order();
 void compute_manhattan_distance();
 void compute_matrix_outer_product();
 void collect_row_maximums();
+void trap_rain_water_two_pointers();
+void reduce_matrix_row_echelon();

@@ -124,3 +124,40 @@ void collect_row_maximums() {
     for (int v : maxima) result += v;
     (void)result;
 }
+
+void trap_rain_water_two_pointers() {
+    std::vector<int> height = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+    int left = 0, right = static_cast<int>(height.size()) - 1;
+    int left_max = 0, right_max = 0, water = 0;
+    while (left < right) {
+        if (height[left] < height[right]) {
+            if (height[left] >= left_max) left_max = height[left]; else water += left_max - height[left];
+            left++;
+        } else {
+            if (height[right] >= right_max) right_max = height[right]; else water += right_max - height[right];
+            right--;
+        }
+    }
+    int result = water;
+    (void)result;
+}
+
+void reduce_matrix_row_echelon() {
+    std::vector<std::vector<long long>> m = {{2, 1, -1, 8}, {-3, -1, 2, -11}, {-2, 1, 2, -3}};
+    int rows = 3, cols = 4, pivot_row = 0;
+    for (int col = 0; col < cols && pivot_row < rows; ++col) {
+        int sel = pivot_row;
+        while (sel < rows && m[sel][col] == 0) sel++;
+        if (sel == rows) continue;
+        std::swap(m[sel], m[pivot_row]);
+        for (int r = pivot_row + 1; r < rows; ++r) {
+            if (m[r][col] == 0) continue;
+            long long a = m[pivot_row][col], b = m[r][col];
+            for (int c = col; c < cols; ++c) m[r][c] = m[r][c] * a - m[pivot_row][c] * b;
+        }
+        pivot_row++;
+    }
+    long long result = pivot_row;
+    for (int r = 0; r < rows; ++r) result = result * 100 + (m[r][r] % 100 + 100) % 100;
+    (void)result;
+}
