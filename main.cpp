@@ -19,6 +19,8 @@ static void run_ops() {
     reduce_matrix_row_echelon();
     find_missing_number_xor();
     check_banker_safe_state();
+    vector_reverse();
+    generate_perrin_sequence();
 }
 
 int main() {
