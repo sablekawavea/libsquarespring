@@ -13,7 +13,5 @@ void trap_rain_water_two_pointers();
 void reduce_matrix_row_echelon();
 void find_missing_number_xor();
 void check_banker_safe_state();
-void vector_reverse();
 void generate_perrin_sequence();
 void reverse_bits_in_halfword();
-void compute_cross_product_3d();
